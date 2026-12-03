@@ -1,0 +1,24 @@
+flowchart TD
+    U["Розробник / Tech Lead"] -->|"Ініціює перевірку PR"| UI["Інтерфейс Tech Lead<br/>(запроєктовано)"]
+    G["GitHub / GitLab<br/>commit_id, diff, timestamp"] --> I["Інтеграційний модуль<br/>(запроєктовано)"]
+    T["Jira / Trello<br/>task_description"] --> I
+    C["CI/CD та статичний аналіз<br/>code_complexity, test_coverage_pct,<br/>vulnerability_flag"] --> I
+    UI -->|"Запит"| I
+    I --> D{"DP-09: достатньо<br/>історії та даних?"}
+    D -->|"Так"| AI["Модель оцінки ризику<br/>логістична регресія"]
+    D -->|"Ні"| UNKNOWN["невідомо + ручний чек-лист"]
+    AI --> O["Оцінка ризику, клас,<br/>рекомендована дія"]
+    O --> RULE{"Правило маршрутизації"}
+    RULE -->|"ризик ≥ 0,80"| REVIEW["Обов'язковий розгляд Tech Lead"]
+    RULE -->|"ризик < 0,80"| HINT["Підказка Tech Lead"]
+    UNKNOWN --> DP["DP-10: рішення Tech Lead"]
+    REVIEW --> DP
+    HINT --> DP
+    DP --> RESULT["Випуск / додаткові тести / відкладання"]
+    Q["За ПР-7: поки якість не підтверджено,<br/>ручний чек-лист для всіх оцінок.<br/>Контроль якості ще не реалізовано"] -.-> DP
+    classDef planned fill:#eaf2f7,stroke:#5e7b90,color:#172c44;
+    classDef proto fill:#dff0ec,stroke:#198675,color:#172c44;
+    classDef person fill:#fff2d9,stroke:#ba8225,color:#172c44;
+    class U,UI,G,T,C,I planned;
+    class D,AI,UNKNOWN,O,RULE proto;
+    class REVIEW,HINT,DP,RESULT,Q person;
